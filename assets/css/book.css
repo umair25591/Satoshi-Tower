@@ -1,0 +1,156 @@
+body {
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    font-family: "Manrope";
+    position: relative;
+    /* Needed for the absolute positioning below */
+    background-color: #000;
+    /* The color that shows through the faded image */
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* Move background properties here */
+    background-image: url('../images/bg-image.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    /* Adjust opacity here (0.1 to 1.0) */
+    opacity: 0.5;
+
+    /* Send it behind the content */
+    z-index: -1;
+}
+
+.row {
+    height: 100vh;
+}
+
+.image-container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    animation: fadeEffect 0.5s;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide.active {
+    display: flex;
+}
+
+.book-wrapper {
+    position: relative;
+    width: auto;
+    height: auto;
+    display: inline-block;
+}
+
+.slide img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 80vw;
+    max-height: 90vh;
+    box-shadow: -8px 12px 4px 0px #00000040,
+        8px 12px 4px 0px #00000040,
+        0px 8px 4px 0px #00000040;
+}
+
+.slider-arrow {
+    position: absolute;
+    bottom: 5px;
+    z-index: 10;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: none;
+}
+
+.next-btn {
+    right: -111px;
+}
+
+.prev-btn {
+    right: -70px;
+    transform: rotate(180deg);
+}
+
+.slider-arrow img {
+    width: 24px;
+}
+
+
+@keyframes fadeEffect {
+    from {
+        opacity: 0.4
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+.desktop-view {
+    height: 100vh;
+    display: block;
+}
+
+.mobile-view {
+    display: none;
+}
+
+@media screen and (max-width: 1200px) {
+    .desktop-view {
+        display: none;
+    }
+
+    .mobile-view {
+        display: block;
+    }
+
+    .mobile-view .image-container {
+        align-items: center;
+        padding-top: 50px;
+        height: 100vh;
+    }
+
+    .mobile-view .slide img {
+        width: 100%;
+        height: auto;
+    }
+
+    .mobile-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 30px;
+    }
+
+    .mobile-view .slider-arrow {
+        position: static;
+        width: 60px;
+        height: 60px;
+    }
+
+    .mobile-view .prev-btn {
+        transform: rotate(180deg);
+    }
+}
